@@ -1,12 +1,12 @@
-$ORIGIN 0.168.192.in-addr.arpa.
-$TTL  2d
+$ORIGIN 88.168.192.in-addr.arpa.
+$TTL  5m
 
 @     IN    SOA   ns.example.com. admin.example.com. (
-                  1000000000      ; Serial Note: increment after each change
-                  12h             ; Refresh
+                  2612082250      ; Serial Note: increment after each change
+                  1h              ; Refresh
                   15m             ; Retry
                   3w              ; Expire
-                  2h              ; Negative Cache TTL
+                  5m              ; Negative Cache TTL
 )            
 
 ; ===== Name servers
