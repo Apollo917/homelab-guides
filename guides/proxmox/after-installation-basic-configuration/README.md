@@ -80,7 +80,7 @@
         - See [Proxmox VE - User Management](https://youtu.be/frnILOGmATs?si=Vo6SwBF2jyKmAW4J) for a walkthrough
 10. Set up SSH access
     - Since Proxmox is Debian-based, the SSH key setup Ubuntu 24.04 security guide is largely applicable here. See
-      [Basic Security Setup](../../ubuntu-server-24-04/basic-security-setup/README.md) for reference
+      [Basic Security Setup](../../ubuntu-server-26-04/basic-security-setup/README.md) for reference
 11. Set up SSL Certificates
     - By default, Proxmox uses a self-signed certificate which causes browser warnings. Setting up a trusted SSL
       certificate eliminates these warnings and secures the web UI with proper HTTPS
