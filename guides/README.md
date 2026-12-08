@@ -5,13 +5,13 @@ dedicated section
 
 ## Ubuntu Server 24.04 (deprecated)
 
-- [Packages Update and Upgrade](ubuntu-server-24-04/packages-update-and-upgrade)
-- [QUMU Guest Agent Installation](ubuntu-server-24-04/packages-update-and-upgrade)
+- [QUMU Guest Agent Installation](ubuntu-server-26-04/packages-update-and-upgrade)
 - [Node Exporter Installation](ubuntu-server-24-04/node-exporter-installation)
 - [Docker Installation](ubuntu-server-24-04/docker-installation)
 
 ## Ubuntu Server 26.04
 
+- [Packages Update and Upgrade](ubuntu-server-26-04/packages-update-and-upgrade)
 - [Static IP Address Configuration](ubuntu-server-26-04/static-ip-address-configuration)
 - [Basic Security Setup](ubuntu-server-26-04/basic-security-setup)
 
