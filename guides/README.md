@@ -3,10 +3,6 @@
 General-purpose homelab guides covering operating systems, system-level services, and topics that do not fit into a
 dedicated section
 
-## Ubuntu Server 24.04 (deprecated)
-
-- [QUMU Guest Agent Installation](ubuntu-server-26-04/packages-update-and-upgrade)
-
 ## Ubuntu Server 26.04
 
 - [Packages Update and Upgrade](ubuntu-server-26-04/packages-update-and-upgrade)
@@ -14,6 +10,7 @@ dedicated section
 - [Basic Security Setup](ubuntu-server-26-04/basic-security-setup)
 - [Docker Installation](ubuntu-server-26-04/docker-installation)
 - [Node Exporter Installation](ubuntu-server-26-04/node-exporter-installation)
+- [QEMU Guest Agent Installation](ubuntu-server-26-04/qemu-guest-agent-installation)
 
 ## Proxmox
 
