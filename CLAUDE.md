@@ -31,6 +31,7 @@ When adding or editing any file, check for:
 - **No public IP addresses** — private RFC 1918 addresses (`10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`) are allowed,
   both as CIDR ranges and specific host addresses. Public (routable) IP addresses must never appear and should be
   replaced with a placeholder (e.g., `<SERVER_IP>`).
+    - Exception: well-known public DNS resolver addresses (e.g., `1.1.1.1`, `8.8.8.8`) are allowed in config examples
 - `acme.json` files must remain empty (0 bytes) — they are generated at runtime and must never be committed with
   content.
 

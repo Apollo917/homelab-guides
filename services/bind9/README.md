@@ -7,11 +7,11 @@ external DNS provider or editing `/etc/hosts` on every machine.
 
 ## Setup
 
-1. Update and upgrade packages
-    - `sudo apt update && sudo apt upgrade -y`
+1. Refresh the package index
+    - `sudo apt update`
 2. Install Bind9
-    - `sudo apt install bind9 bind9utils bind9-doc`
-3. Replace the contents of the configuration files in `/etc/bind/` with the contents of the corresponding files from
+    - `sudo apt install bind9 bind9-utils bind9-doc`
+3. Replace the contents of the `named.conf*` files in `/etc/bind/` with the contents of the corresponding files from
    the `resources/` directory of this guide
 4. Create the zones directory and add zone files to `/etc/bind/zones/`
     - `sudo mkdir /etc/bind/zones`
@@ -20,21 +20,40 @@ external DNS provider or editing `/etc/hosts` on every machine.
         - `homelab.rev` — reverse zone; maps IP addresses back to hostnames
     - **Note:** the `Serial` value in each zone file must be incremented on every change — Bind9 uses it to detect
       updates and will ignore changes if the serial has not increased
-5. Edit `/etc/systemd/resolved.conf` to avoid a port 53 conflict — `systemd-resolved` runs a DNS stub listener on
-   port 53 by default, which prevents Bind9 from binding to the same port
-    - Set `DNS` property value to `127.0.0.1` — redirects system DNS resolution to Bind9
-    - Set `DNSStubListener` property value to `no` — disables the stub listener, freeing port 53 for Bind9
-6. Restart Network Name Resolution service
+5. Create the `systemd-resolved` drop-in config directory
+    - `sudo mkdir -p /etc/systemd/resolved.conf.d`
+6. Create the `/etc/systemd/resolved.conf.d/bind9.conf` file with the contents of the
+   [resources/resolved.conf.d/bind9.conf](resources/resolved.conf.d/bind9.conf) file to avoid a port 53 conflict —
+   `systemd-resolved` runs a DNS stub listener on port 53 by default, which prevents Bind9 from binding to the same port
+    - `DNS=127.0.0.1` — redirects system DNS resolution to Bind9
+    - `DNSStubListener=no` — disables the stub listener, freeing port 53 for Bind9
+    - A drop-in file is used instead of editing the main `resolved.conf`, which may not exist in `/etc/systemd/` on
+      newer releases and is not overwritten by package updates
+7. Restart Network Name Resolution service
     - `sudo systemctl restart systemd-resolved`
-7. Restart Bind9 service
-    - `sudo systemctl restart bind9`
+8. Check that the server itself can still resolve names
+    - `getent hosts ubuntu.com`
+    - If the command prints nothing, `/etc/resolv.conf` still points to the disabled stub listener (`127.0.0.53`);
+      continue with step 9, otherwise skip it
+9. Point `/etc/resolv.conf` to the file that lists the real DNS servers
+    - `sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf`
+10. Validate the Bind9 configuration
+    - `sudo named-checkconf`
+    - The command prints nothing if the configuration is valid
+11. Validate the zone files
+    - `sudo named-checkzone example.com /etc/bind/zones/example.com`
+    - `sudo named-checkzone 88.168.192.in-addr.arpa /etc/bind/zones/homelab.rev`
+    - Replace the zone names and file paths with your own; each command should end with `OK`
+12. Restart Bind9 service
+    - `sudo systemctl restart named`
+    - `bind9` is an alias of the `named` service, so `sudo systemctl restart bind9` works as well
 
 ## Materials
 
 ### Docs
 
 - [BIND9](https://www.isc.org/bind/)
-- [BIND9 Docs](https://downloads.isc.org/isc/bind9/9.18.16/doc/arm/html/)
+- [BIND9 Docs](https://bind9.readthedocs.io/en/v9.20.0/)
 - [Configuration Reference](https://bind9.readthedocs.io/en/latest/reference.html)
 
 ### Articles

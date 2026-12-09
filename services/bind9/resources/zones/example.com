@@ -1,35 +1,35 @@
 $ORIGIN example.com.
-$TTL  2d
+$TTL  5m
 
 @     IN    SOA   ns.example.com. admin.example.com. (
-                  1000000000      ; Serial Note: increment after each change
-                  12h             ; Refresh
+                  2612082250      ; Serial Note: increment after each change
+                  1h              ; Refresh
                   15m             ; Retry
                   3w              ; Expire
-                  2h )            ; Negative Cache TTL
+                  5m )            ; Negative Cache TTL
 @ IN  NS  ns.example.com.
-@ IN  A   192.168.0.100
+@ IN  A   192.168.88.100
 
 ; ===== Name servers
 
-ns  IN  A 192.168.0.100
+ns  IN  A 192.168.88.100
 
 ; ===== Hosts
 
 ; = Devices
 
-pc-one  IN  A 192.168.0.2
+pc-one  IN  A 192.168.88.2
 
 ; = Homelab
 
-node-1  IN  A   192.168.0.100
+node-1  IN  A   192.168.88.100
 
 ; ===== Prometheus Exporters
 
-node-exporter.exporters.lab256.dev.  IN  A  192.168.0.2     ; pc-one
-node-exporter.exporters.lab256.dev.  IN  A  192.168.0.100   ; node-1
+node-exporter.exporters  IN  A  192.168.88.2     ; pc-one
+node-exporter.exporters  IN  A  192.168.88.100   ; node-1
 
 ; ===== Fallback
 
 ; Route all unresolved hostnames to this IP address
-* IN  A 192.168.0.100
+* IN  A 192.168.88.100

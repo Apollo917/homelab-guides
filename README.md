@@ -15,13 +15,13 @@ comments on configuration parameters and other details**
 ## Repository structure
 
 - [Guides](./guides/README.md)
-    - Ubuntu Server 24.04
-        - [Packages Update and Upgrade](./guides/ubuntu-server-24-04/packages-update-and-upgrade)
-        - [QEMU Guest Agent Installation](./guides/ubuntu-server-24-04/packages-update-and-upgrade)
-        - [Static IP Address Configuration](./guides/ubuntu-server-24-04/static-ip-address-configuration)
-        - [Basic Security Setup](./guides/ubuntu-server-24-04/basic-security-setup)
-        - [Node Exporter Installation](./guides/ubuntu-server-24-04/node-exporter-installation)
-        - [Docker Installation](./guides/ubuntu-server-24-04/docker-installation)
+    - Ubuntu Server 26.04
+        - [Packages Update and Upgrade](guides/ubuntu-server-26-04/packages-update-and-upgrade)
+        - [Static IP Address Configuration](guides/ubuntu-server-26-04/static-ip-address-configuration)
+        - [Basic Security Setup](guides/ubuntu-server-26-04/basic-security-setup)
+        - [Docker Installation](guides/ubuntu-server-26-04/docker-installation)
+        - [Node Exporter Installation](guides/ubuntu-server-26-04/node-exporter-installation)
+        - [QEMU Guest Agent Installation](guides/ubuntu-server-26-04/qemu-guest-agent-installation)
     - Proxmox
         - [After Installation Basic Configuration](guides/proxmox/after-installation-basic-configuration)
         - [SSD Disk Passthrough](guides/proxmox/ssd-disk-passthrough)

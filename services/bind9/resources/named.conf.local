@@ -1,9 +1,9 @@
 zone "example.com" IN {
-  type master;
+  type primary;
   file "/etc/bind/zones/example.com";
 };
 
-zone "0.168.192.in-addr.arpa" IN {
-  type master;
+zone "88.168.192.in-addr.arpa" IN {
+  type primary;
   file "/etc/bind/zones/homelab.rev";
 };

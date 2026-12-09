@@ -1,4 +1,4 @@
-# Ubuntu Server 24.04 – Docker Installation
+# Ubuntu Server 26.04 – Docker Installation
 
 ## Installation
 
@@ -8,8 +8,8 @@ guide from Docker's official documentation
 
 **Why this approach:**
 
-- **Up-to-date packages** — Docker's apt repo always ships the latest stable releases. Ubuntu's default repo lags behind
-  and often provides an outdated version (e.g., Ubuntu 24.04 ships Docker 24.x while Docker's repo provides 27.x+)
+- **Up-to-date packages** — Docker's apt repo always ships the latest stable releases. Ubuntu's own `docker.io` package
+  only receives bug-fix and security updates within a release series, so it trails the latest Docker version
 - **Seamless upgrades** — once the repo is configured, `apt upgrade` keeps Docker up to date like any other system
   package, with no manual reinstallation needed
 - **Official support** — packages are built, signed, and maintained by Docker Inc., ensuring they match the official
@@ -26,8 +26,11 @@ These steps are not required for Docker to work, but are essential for a usable 
 
 - **Running Docker without `sudo`** — by default only `root` can run Docker commands. Adding your user to the `docker`
   group removes that friction
-- **Starting Docker on boot** — without this, Docker won't start after a reboot and your containers won't come back up
-  automatically
+    - > ⚠️ **Security note:** membership in the `docker` group is equivalent to `root` access — any process running as
+      > your user can use Docker to take full control of the host. Only add trusted users to this group
+- **Starting Docker on boot** — on Ubuntu, the Docker packages enable the `docker` and `containerd` services
+  automatically, so this step can be skipped. It is only needed on distributions that do not enable services on
+  install
 
 ## Docker Swarm Initialization
 
@@ -56,6 +59,14 @@ Key concepts:
 
 > **Note:** a single-node swarm (manager only) is valid and useful — you still get Swarm-only features like
 > `docker stack deploy`, configs, and secrets without needing multiple hosts
+
+> **Note:** if UFW is enabled (see [Basic Security Setup](../basic-security-setup)) and the swarm has more than one
+> node, allow the Swarm ports on every node, ideally restricted to your nodes' private subnet
+> (e.g. `sudo ufw allow from <SUBNET_CIDR> to any port 2377 proto tcp`):
+>
+> - `2377/tcp` — cluster management (manager nodes)
+> - `7946/tcp` and `7946/udp` — communication between nodes
+> - `4789/udp` — overlay network traffic
 
 ### Tips
 
