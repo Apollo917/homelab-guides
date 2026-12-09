@@ -17,12 +17,12 @@ comments on configuration parameters and other details**
 - [Guides](./guides/README.md)
     - Ubuntu Server 24.04 (deprecated)
         - [QEMU Guest Agent Installation](guides/ubuntu-server-26-04/packages-update-and-upgrade)
-        - [Node Exporter Installation](./guides/ubuntu-server-24-04/node-exporter-installation)
         - [Docker Installation](./guides/ubuntu-server-24-04/docker-installation)
     - [Ubuntu Server 26.04](./guides/ubuntu-server-26-04)
         - [Packages Update and Upgrade](guides/ubuntu-server-26-04/packages-update-and-upgrade)
         - [Static IP Address Configuration](guides/ubuntu-server-26-04/static-ip-address-configuration)
         - [Basic Security Setup](guides/ubuntu-server-26-04/basic-security-setup)
+        - [Node Exporter Installation](guides/ubuntu-server-26-04/node-exporter-installation)
     - Proxmox
         - [After Installation Basic Configuration](guides/proxmox/after-installation-basic-configuration)
         - [SSD Disk Passthrough](guides/proxmox/ssd-disk-passthrough)
