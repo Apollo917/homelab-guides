@@ -1,0 +1,4 @@
+homepage-swarm:
+  host: homepage_dockerproxy
+  port: 2375
+  swarm: true

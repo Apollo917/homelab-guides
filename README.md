@@ -34,11 +34,11 @@ comments on configuration parameters and other details**
         - [Wake-on-LAN (WoL) Setup](guides/other/wake-on-lan)
 - [Services setup guides](services)
     - [Bind9](services/bind9)
-    - [Gitea](services/gitea)
+    - [Gitea](services/_to_migrate/gitea)
     - [IT-TOOLS](services/it-tools)
-    - [Prometheus](services/prometheus)
+    - [Prometheus](services/_to_migrate/prometheus)
     - [Traefik](services/traefik)
-    - [Vaultwarden](services/vaultwarden)
+    - [Vaultwarden](services/_to_migrate/vaultwarden)
 
 ## Purpose
 
