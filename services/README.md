@@ -4,12 +4,10 @@ Setup guides for homelab services
 
 ## Services
 
-- [Bind9](bind9)
-- [Gitea](_to_migrate/gitea)
-- [IT-TOOLS](it-tools)
-- [Prometheus](_to_migrate/prometheus)
-- [Traefik](traefik)
-- [Vaultwarden](_to_migrate/vaultwarden)
+- [Bind9](./bind9)
+- [Homepage](./homepage)
+- [IT-TOOLS](./it-tools)
+- [Traefik](./traefik)
 
 ## Contract
 

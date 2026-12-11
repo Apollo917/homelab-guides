@@ -16,29 +16,27 @@ comments on configuration parameters and other details**
 
 - [Guides](./guides/README.md)
     - Ubuntu Server 26.04
-        - [Packages Update and Upgrade](guides/ubuntu-server-26-04/packages-update-and-upgrade)
-        - [Static IP Address Configuration](guides/ubuntu-server-26-04/static-ip-address-configuration)
-        - [Basic Security Setup](guides/ubuntu-server-26-04/basic-security-setup)
-        - [Docker Installation](guides/ubuntu-server-26-04/docker-installation)
-        - [Node Exporter Installation](guides/ubuntu-server-26-04/node-exporter-installation)
-        - [QEMU Guest Agent Installation](guides/ubuntu-server-26-04/qemu-guest-agent-installation)
+        - [Packages Update and Upgrade](./guides/ubuntu-server-26-04/packages-update-and-upgrade)
+        - [Static IP Address Configuration](./guides/ubuntu-server-26-04/static-ip-address-configuration)
+        - [Basic Security Setup](./guides/ubuntu-server-26-04/basic-security-setup)
+        - [Docker Installation](./guides/ubuntu-server-26-04/docker-installation)
+        - [Node Exporter Installation](./guides/ubuntu-server-26-04/node-exporter-installation)
+        - [QEMU Guest Agent Installation](./guides/ubuntu-server-26-04/qemu-guest-agent-installation)
     - Proxmox
-        - [After Installation Basic Configuration](guides/proxmox/after-installation-basic-configuration)
-        - [SSD Disk Passthrough](guides/proxmox/ssd-disk-passthrough)
-        - [SATA Controller Passthrough](guides/proxmox/sata-controller-passthrough)
-        - [VM Template Setup](guides/proxmox/vm-template-setup)
+        - [After Installation Basic Configuration](./guides/proxmox/after-installation-basic-configuration)
+        - [SSD Disk Passthrough](./guides/proxmox/ssd-disk-passthrough)
+        - [SATA Controller Passthrough](./guides/proxmox/sata-controller-passthrough)
+        - [VM Template Setup](./guides/proxmox/vm-template-setup)
     - TrueNAS
-        - [TLS Certificates Setup](guides/truenas/tls-certificates-setup)
+        - [TLS Certificates Setup](./guides/truenas/tls-certificates-setup)
     - Other
-        - [OpenSSH Configuration](guides/other/openssh-configuration)
-        - [Wake-on-LAN (WoL) Setup](guides/other/wake-on-lan)
-- [Services setup guides](services)
-    - [Bind9](services/bind9)
-    - [Gitea](services/_to_migrate/gitea)
-    - [IT-TOOLS](services/it-tools)
-    - [Prometheus](services/_to_migrate/prometheus)
-    - [Traefik](services/traefik)
-    - [Vaultwarden](services/_to_migrate/vaultwarden)
+        - [OpenSSH Configuration](./guides/other/openssh-configuration)
+        - [Wake-on-LAN (WoL) Setup](./guides/other/wake-on-lan)
+- [Services setup guides](./services)
+    - [Bind9](./services/bind9)
+    - [Homepage](./services/homepage)
+    - [IT-TOOLS](./services/it-tools)
+    - [Traefik](./services/traefik)
 
 ## Purpose
 
