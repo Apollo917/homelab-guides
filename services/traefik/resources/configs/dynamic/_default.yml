@@ -1,0 +1,30 @@
+http:
+  middlewares:
+    dashboard-auth:
+      basicAuth:
+        users:
+          - <LOGIN_PASSWORD>
+    sslheader:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: https
+    # Proxmox Virtual Environment specific middleware
+    default-headers:
+      headers:
+        frameDeny: true
+        browserXssFilter: true
+        contentTypeNosniff: true
+        forceSTSHeader: true
+        stsIncludeSubdomains: true
+        stsPreload: true
+        stsSeconds: 15552000
+        customFrameOptionsValue: SAMEORIGIN
+        customRequestHeaders:
+          X-Forwarded-Proto: https
+    local-ips-allowlist:
+      IPAllowList:
+        sourceRange:
+          # Correct LAN subnet masks could be found at your host and router configs
+          - 10.0.0.0/8
+          - 172.16.0.0/12
+          - 192.168.0.0/16

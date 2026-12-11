@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Repository Purpose
 
 A collection of practical homelab setup guides compiled from open-source materials (articles, videos, documentation).
-Guides cover containerized service setups (Docker / Docker Swarm) and will expand to OS-level services, Proxmox setup,
-and other topics.
+Guides are cover containerized service setups (Docker / Docker Swarm) and will expand to OS-level services, Proxmox
+setup, and other topics.
 
 The target audience has basic Linux experience — familiarity with the terminal, common commands, and file system
 structure can be assumed. Guides do not need to explain foundational concepts like what `sudo` does or how to use a
@@ -14,8 +14,8 @@ text editor.
 
 ## Conventions
 
-- Config file comments are intentional — they explain parameters and warn about things that change over time (e.g.,
-  Cloudflare IP ranges). Preserve them.
+- Config file comments are intentional — they explain parameters and warn about pitfalls (e.g., when to switch the
+  Let's Encrypt `caServer` from staging to production). Preserve them.
 - List items must not end with a period.
 
 ## Review Checklist
@@ -34,6 +34,11 @@ When adding or editing any file, check for:
     - Exception: well-known public DNS resolver addresses (e.g., `1.1.1.1`, `8.8.8.8`) are allowed in config examples
 - `acme.json` files must remain empty (0 bytes) — they are generated at runtime and must never be committed with
   content.
+- **Author's public profile links** — the author's public GitHub, MakerWorld, and Printables profile URLs are allowed
+  in guides and example configs (e.g., Homepage bookmarks). Do not flag or replace them with placeholders
+    - `https://github.com/Apollo917`
+    - `https://makerworld.com/en/@apollo917/upload`
+    - `https://www.printables.com/@apollo917_4881357/models`
 
 ### Documentation Quality
 
