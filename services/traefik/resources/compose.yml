@@ -23,6 +23,12 @@ services:
       placement:
         constraints:
           - node.role == manager
+    labels:
+      # (Optional) Homepage integration
+      - "homepage.group=<GROUP_NAME>"
+      - "homepage.name=Traefik"
+      - "homepage.icon=traefik"
+      - "homepage.href=https://traefik.<DOMAIN_NAME>"
 networks:
   reverse-proxy:
     external: true

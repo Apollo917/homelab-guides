@@ -36,7 +36,7 @@ services:
         constraints:
           - node.role == manager
       labels:
-        # Traefik integration labels - start
+        # Traefik integration
         - "traefik.enable=true"
         - "traefik.http.services.homepage.loadBalancer.server.port=3000"
         - "traefik.http.routers.homepage.service=homepage"

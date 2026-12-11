@@ -24,6 +24,7 @@ with Docker and many popular self-hosted applications
 6. Check the Homepage Docker service logs for errors
     - `docker service logs homepage_app`
     - `docker service logs homepage_dockerproxy`
+7. Open `https://homepage.<DOMAIN_NAME>` in your browser
 
 ## Materials
 
