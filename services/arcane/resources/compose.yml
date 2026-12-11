@@ -5,6 +5,7 @@ services:
       PUID: <UID>
       PGID: <GID>
       ARCANE_APP_URL: https://arcane.<DOMAIN_NAME>
+      ARCANE_TRUSTED_PROXIES: <REVERSE_PROXY_CIDR>
       ARCANE_ENCRYPTION_KEY_FILE: /run/secrets/arcane_encryption_key
     secrets:
       - arcane_encryption_key
