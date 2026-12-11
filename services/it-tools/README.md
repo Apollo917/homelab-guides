@@ -16,9 +16,11 @@ in a clean self-hosted web UI
     - **<HOST_NAME>**: the host name of your Swarm node
 4. Navigate to the IT-TOOLS root directory and launch the IT-TOOLS service
     - `docker stack deploy -c compose.yml tools`
-5. Verify the deployment
-    - Check the service is running: `docker service ls`
-    - Open `https://tools.<DOMAIN_NAME>` in your browser
+5. Check that the IT-TOOLS service is up and running
+    - `docker service ls`
+6. Check the IT-TOOLS Docker service logs for errors
+    - `docker service logs tools_app`
+7. Open `https://tools.<DOMAIN_NAME>` in your browser
 
 ## Materials
 

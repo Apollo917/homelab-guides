@@ -4,6 +4,7 @@ Setup guides for homelab services
 
 ## Services
 
+- [Arcane](./arcane)
 - [Bind9](./bind9)
 - [Homepage](./homepage)
 - [IT-TOOLS](./it-tools)

@@ -1,0 +1,41 @@
+services:
+  app:
+    image: ghcr.io/getarcaneapp/manager:v3
+    environment:
+      PUID: <UID>
+      PGID: <GID>
+      ARCANE_APP_URL: https://arcane.<DOMAIN_NAME>
+      ARCANE_ENCRYPTION_KEY_FILE: /run/secrets/arcane_encryption_key
+    secrets:
+      - arcane_encryption_key
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+    networks:
+      - reverse-proxy
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        # Traefik integration
+        - "traefik.enable=true"
+        - "traefik.http.services.arcane.loadBalancer.server.port=3552"
+        - "traefik.http.routers.arcane.service=arcane"
+        - "traefik.http.routers.arcane.tls.certresolver=cloudflare"
+        - "traefik.http.routers.arcane.entrypoints=private-https"
+        - "traefik.http.routers.arcane.rule=Host(`arcane.<DOMAIN_NAME>`)"
+        # (Optional) Homepage integration
+        - "homepage.group=<GROUP_NAME>"
+        - "homepage.name=Arcane"
+        - "homepage.icon=arcane"
+        - "homepage.href=https://arcane.<DOMAIN_NAME>"
+networks:
+  reverse-proxy:
+    external: true
+secrets:
+  arcane_encryption_key:
+    external: true

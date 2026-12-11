@@ -10,14 +10,18 @@ services:
         constraints:
           - node.hostname == <HOST_NAME>
       labels:
-        # Traefik integration labels - start
+        # Traefik integration
         - "traefik.enable=true"
         - "traefik.http.services.tools.loadBalancer.server.port=80"
         - "traefik.http.routers.tools.service=tools"
         - "traefik.http.routers.tools.tls.certresolver=cloudflare"
         - "traefik.http.routers.tools.entrypoints=private-https"
         - "traefik.http.routers.tools.rule=Host(`tools.<DOMAIN_NAME>`)"
-        # Traefik integration labels - end
+        # (Optional) Homepage integration
+        - "homepage.group=<GROUP_NAME>"
+        - "homepage.name=IT-Tools"
+        - "homepage.icon=it-tools"
+        - "homepage.href=https://tools.<DOMAIN_NAME>"
 networks:
   reverse-proxy:
     external: true

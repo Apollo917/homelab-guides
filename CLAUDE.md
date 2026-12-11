@@ -49,3 +49,18 @@ When adding or editing any file, check for:
 - **Numbered steps** — setup guides use ordered lists; keep steps atomic (one action per step).
 - **Internal links** — verify that all Markdown links pointing to other files or directories within the repo resolve to
   paths that actually exist.
+- **Browser verification step** — setup guides for services that expose a web UI, no matter how it is exposed (behind a
+  reverse proxy such as Traefik, a published port, etc.), must include a step that tells the user to open the service
+  URL in the browser to confirm it works, e.g. ``Open `https://<SUBDOMAIN>.<DOMAIN_NAME>` in your browser`` or
+  ``Open `http://<HOST_IP>:<PORT>` in your browser``. Place it after the deployment and log-check steps, and make sure
+  the URL matches how the service is actually exposed in its `compose.yml` (e.g. the Traefik router rule hostname or the
+  published port). Services without a web UI (e.g. DNS servers) are exempt
+- **Service health verification steps** — every setup guide must include steps that confirm the service is up and
+  running, placed right after the deployment step (and before the browser verification step, if there is one). For
+  Docker Swarm services, use the pattern from the Arcane guide:
+    - Check that the service is up and running: `docker service ls`
+    - Check the Docker service logs for errors: `docker service logs <STACK_NAME>_<SERVICE_NAME>` (one command per
+      service if the stack has several)
+
+  For OS-level services, use the equivalent checks (e.g. `systemctl status <SERVICE_NAME>` and
+  `journalctl -u <SERVICE_NAME>`)

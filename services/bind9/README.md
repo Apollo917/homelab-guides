@@ -47,6 +47,10 @@ external DNS provider or editing `/etc/hosts` on every machine.
 12. Restart Bind9 service
     - `sudo systemctl restart named`
     - `bind9` is an alias of the `named` service, so `sudo systemctl restart bind9` works as well
+13. Check that the Bind9 service is up and running
+    - `sudo systemctl status named`
+14. Check the Bind9 service logs for errors
+    - `sudo journalctl -u named`
 
 ## Materials
 
