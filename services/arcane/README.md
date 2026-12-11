@@ -23,6 +23,13 @@ vulnerability scans, and GitOps sync. It can also manage other Docker hosts thro
       arcane.<DOMAIN_NAME>
     - **<UID>**: the ID of the user that will own the Arcane files (`id -u`)
     - **<GID>**: the ID of the group that will own the Arcane files (`id -g`)
+    - **<REVERSE_PROXY_CIDR>**: the subnet of the `reverse-proxy` network, which Traefik uses to reach Arcane — sets
+      [ARCANE_TRUSTED_PROXIES](https://getarcane.app/docs/networking/reverse-proxy#trust-the-proxy-with-arcane_trusted_proxies),
+      the proxy ranges from which Arcane trusts the real client IP (`X-Forwarded-For`)
+        - `docker network inspect reverse-proxy --format '{{range .IPAM.Config}}{{.Subnet}}{{end}}'`
+        - Several ranges can be listed, separated by commas; a single address must have a prefix length (e.g.
+          `10.0.1.5/32`)
+        - Do not use your whole LAN range — Arcane trusts the client IP sent by every address in this list
     - **<GROUP_NAME>**: the Homepage group the Arcane tile is placed in — remove the Homepage labels if you do not use
       Homepage
 7. Navigate to the Arcane root directory and launch the Arcane stack
