@@ -5,25 +5,25 @@ dedicated section
 
 ## Ubuntu Server 26.04
 
-- [Packages Update and Upgrade](ubuntu-server-26-04/packages-update-and-upgrade)
-- [Static IP Address Configuration](ubuntu-server-26-04/static-ip-address-configuration)
-- [Basic Security Setup](ubuntu-server-26-04/basic-security-setup)
-- [Docker Installation](ubuntu-server-26-04/docker-installation)
-- [Node Exporter Installation](ubuntu-server-26-04/node-exporter-installation)
-- [QEMU Guest Agent Installation](ubuntu-server-26-04/qemu-guest-agent-installation)
+- [Packages Update and Upgrade](./ubuntu-server-26-04/packages-update-and-upgrade)
+- [Static IP Address Configuration](./ubuntu-server-26-04/static-ip-address-configuration)
+- [Basic Security Setup](./ubuntu-server-26-04/basic-security-setup)
+- [Docker Installation](./ubuntu-server-26-04/docker-installation)
+- [Node Exporter Installation](./ubuntu-server-26-04/node-exporter-installation)
+- [QEMU Guest Agent Installation](./ubuntu-server-26-04/qemu-guest-agent-installation)
 
 ## Proxmox
 
-- [After Installation Basic Configuration](proxmox/after-installation-basic-configuration)
-- [SSD Disk Passthrough](proxmox/ssd-disk-passthrough)
-- [SATA Controller Passthrough](proxmox/sata-controller-passthrough)
-- [VM Template Setup](proxmox/vm-template-setup)
+- [After Installation Basic Configuration](./proxmox/after-installation-basic-configuration)
+- [SSD Disk Passthrough](./proxmox/ssd-disk-passthrough)
+- [SATA Controller Passthrough](./proxmox/sata-controller-passthrough)
+- [VM Template Setup](./proxmox/vm-template-setup)
 
 ## TrueNAS
 
-- [TLS Certificates Setup](truenas/tls-certificates-setup)
+- [TLS Certificates Setup](./truenas/tls-certificates-setup)
 
 ## Other
 
-- [OpenSSH Configuration](other/openssh-configuration)
-- [Wake-on-LAN (WoL) Setup](other/wake-on-lan)
+- [OpenSSH Configuration](./other/openssh-configuration)
+- [Wake-on-LAN (WoL) Setup](./other/wake-on-lan)
