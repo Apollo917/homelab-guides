@@ -32,6 +32,33 @@ These steps are not required for Docker to work, but are essential for a usable 
   automatically, so this step can be skipped. It is only needed on distributions that do not enable services on
   install
 
+## Docker Hub Login (Optional)
+
+Logging in to Docker Hub is optional. It raises the image pull rate limits compared to anonymous pulls and gives access
+to your private repositories. Use a **personal access token** instead of your account password — it can be limited to
+read-only access and revoked at any time without changing the password
+
+1. Create a Docker Hub account or log in to an existing one at [Docker Hub](https://hub.docker.com)
+2. Create a personal access token
+    - Open your account **Settings** → **Personal access tokens** → **Generate new token**
+    - Set a description (e.g. the server name) and an expiration date
+    - Choose **Read-only** access if the server only pulls images, or **Read & Write** if it also pushes them
+    - Copy the token right away — it is shown only once
+3. On the server, start the login
+    - `docker login -u <DOCKER_HUB_USERNAME>`
+    - Do not pass the token with the `-p` flag, it would end up in the shell history
+4. At the `Password:` prompt, paste the personal access token
+    - The input is hidden, so nothing appears while pasting
+5. Check that the login succeeded
+    - The command should print `Login Succeeded`
+
+> **Note:** the credentials are saved in `~/.docker/config.json` of the user who ran the command, so a login done with
+> `sudo docker login` is not visible to `docker` commands run without `sudo`, and vice versa. On Ubuntu Server the file
+> stores them unencrypted (base64-encoded only), which is another reason to use a read-only token
+
+> **Note:** to let the other Swarm nodes pull private images, deploy the stack with
+> `docker stack deploy --with-registry-auth -c <COMPOSE_FILE> <STACK_NAME>`
+
 ## Docker Swarm Initialization
 
 **Docker Swarm** is Docker's built-in container orchestration mode. It turns a group of Docker hosts into a single
@@ -92,3 +119,4 @@ via placement constraints in your Compose file
 
 - [Install Docker using the apt repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
 - [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/)
+- [Create and manage Docker Hub personal access tokens](https://docs.docker.com/security/for-developers/access-tokens/)
