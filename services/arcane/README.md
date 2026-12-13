@@ -44,6 +44,29 @@ vulnerability scans, and GitOps sync. It can also manage other Docker hosts thro
       directory
     - Arcane asks you to set a new password after the first sign-in
 
+## Docker Hub Registry (Optional)
+
+Adding your Docker Hub account to Arcane raises the image pull rate limits compared to anonymous pulls, which helps when
+Arcane checks for image updates and pulls images. Arcane only needs to pull images, so use a read-only personal access
+token. The same token steps for the server CLI are described in the
+[Docker installation guide](../../guides/ubuntu-server-26-04/docker-installation)
+
+1. Create a Docker Hub account or log in to an existing one at [Docker Hub](https://hub.docker.com)
+2. Copy your Docker Hub username
+3. Create a read-only personal access token for Arcane
+    - Open your account **Settings** → **Personal access tokens** → **Generate new token**
+    - Set a description (e.g. `arcane`) and an expiration date
+    - Choose **Read-only** access
+    - Copy the token right away — it is shown only once
+4. In Arcane, open the **Images** tab in the left sidebar
+5. Open the **Registries** section
+6. Click **Add Registry**
+7. Fill in the registry details
+    - **URL**: `docker.io`
+    - **Username**: your Docker Hub username from step 2
+    - **Token**: the personal access token from step 3
+8. Save the registry and check that it appears in the registries list
+
 ## Materials
 
 - [Arcane Website](https://getarcane.app/)
