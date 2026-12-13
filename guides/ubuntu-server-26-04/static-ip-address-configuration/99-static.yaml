@@ -4,6 +4,7 @@ network:
   ethernets:
     <INTERFACE_NAME>:  # replace with the interface key from step 2
       dhcp4: false
+      dhcp6: false
       addresses:
         - 192.168.88.100/24  # your desired static IP with subnet mask
       routes:

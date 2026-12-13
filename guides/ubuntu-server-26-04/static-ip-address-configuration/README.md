@@ -19,7 +19,8 @@
     - `sudo chmod 600 /etc/netplan/99-static.yaml`
 5. Review the resulting configuration that netplan will apply
     - `sudo netplan get`
-    - The output is the merged result of all netplan files; check that `dhcp4` is `false` for your interface
+    - The output is the merged result of all netplan files; check that both `dhcp4` and `dhcp6` are `false` for your
+      interface
     - Lists such as `addresses`, `routes`, and `nameservers` are combined across files rather than replaced, so make
       sure no unexpected entries from the existing files appear
 6. Test the config temporarily to avoid permanent misconfigurations
