@@ -61,12 +61,13 @@ Key concepts:
 > `docker stack deploy`, configs, and secrets without needing multiple hosts
 
 > **Note:** if UFW is enabled (see [Basic Security Setup](../basic-security-setup)) and the swarm has more than one
-> node, allow the Swarm ports on every node, ideally restricted to your nodes' private subnet
-> (e.g. `sudo ufw allow from <SUBNET_CIDR> to any port 2377 proto tcp`):
+> node, allow the Swarm ports, ideally restricted to your nodes' private subnet
+> (e.g. `sudo ufw allow from <SUBNET_CIDR> to any port 7946 proto tcp`):
 >
-> - `2377/tcp` — cluster management (manager nodes)
-> - `7946/tcp` and `7946/udp` — communication between nodes
-> - `4789/udp` — overlay network traffic
+> - `2377/tcp` — cluster management; open it **only on manager nodes**, because workers connect to managers on this
+>   port and do not listen on it themselves (open it on a worker only if you plan to promote it to a manager)
+> - `7946/tcp` and `7946/udp` — communication between nodes; open on every node
+> - `4789/udp` — overlay network traffic; open on every node
 
 ### Tips
 

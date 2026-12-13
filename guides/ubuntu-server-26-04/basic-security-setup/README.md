@@ -6,7 +6,7 @@
 ## 1. System updates
 
 - Update the system
-    - `sudo apt update && sudo apt upgrade`
+    - `sudo apt update && sudo apt full-upgrade`
 
 ## 2. Create a non-root sudo user
 
@@ -20,7 +20,7 @@
 ## 3. Set up an SSH key
 
 1. Generate a new SSH key
-    - `ssh-keygen`
+    - `ssh-keygen -f ~/.ssh/shh_key_file_name`
 2. Deploy the newly created public key to the server
     - `ssh-copy-id -i <PATH_TO_SSH_KEY_PUB_FILE> <USERNAME>@<REMOTE_HOST>`
 
@@ -39,6 +39,23 @@
 6. Check all included config files under `/etc/ssh/sshd_config.d/` — they may override the settings above
 7. Reboot the system to apply changes
     - `sudo reboot`
+8. Check the effective SSH settings after the reboot
+    - `sudo sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin|kbdinteractiveauthentication|pubkeyauthentication) '`
+    - Expected output: `passwordauthentication no`, `permitrootlogin no`, `kbdinteractiveauthentication no`,
+      `pubkeyauthentication yes`
+    - This prints the final merged values, so it also catches overrides from `/etc/ssh/sshd_config.d/`
+9. From your local machine (not the server), check that key login works
+    - `ssh -i <PATH_TO_SSH_KEY_FILE> <USERNAME>@<REMOTE_HOST>`
+    - Keep your current session open until all checks below are done, so you can still fix the config if a check fails
+10. From your local machine, check that password login is rejected for your user
+    - `ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no <USERNAME>@<REMOTE_HOST>`
+    - Expected result: `Permission denied (publickey).` without any password prompt
+11. From your local machine, check that the root login is rejected
+    - `ssh -i <PATH_TO_SSH_KEY_FILE> root@<REMOTE_HOST>`
+    - Expected result: `Permission denied (publickey).`
+    - This check alone is not conclusive if the key is not authorized for root; the `permitrootlogin no` value from
+      step 8 is the authoritative proof
+12. If any check let you in, fix the config (see step 6) and repeat from step 7
 
 ## 5. Configure the firewall (UFW)
 

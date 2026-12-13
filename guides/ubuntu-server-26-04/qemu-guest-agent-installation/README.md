@@ -13,9 +13,9 @@
 ## Installation
 
 1. Refresh the package index
-    - `sudo apt-get update`
+    - `sudo apt update`
 2. Install the QEMU Guest Agent package
-    - `sudo apt-get install qemu-guest-agent -y`
+    - `sudo apt install qemu-guest-agent -y`
 3. Shut down the VM
     - `sudo shutdown now`
 4. In the Proxmox web UI, enable the agent for the VM
