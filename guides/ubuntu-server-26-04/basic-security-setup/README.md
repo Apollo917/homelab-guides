@@ -20,7 +20,7 @@
 ## 3. Set up an SSH key
 
 1. Generate a new SSH key
-    - `ssh-keygen`
+    - `ssh-keygen -f ~/.ssh/shh_key_file_name`
 2. Deploy the newly created public key to the server
     - `ssh-copy-id -i <PATH_TO_SSH_KEY_PUB_FILE> <USERNAME>@<REMOTE_HOST>`
 
