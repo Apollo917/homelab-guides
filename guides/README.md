@@ -22,6 +22,7 @@ dedicated section
 ## TrueNAS
 
 - [TLS Certificates Setup](./truenas/tls-certificates-setup)
+- [Virtual Machine Setup](./truenas/virtual-machine-setup)
 
 ## Other
 
