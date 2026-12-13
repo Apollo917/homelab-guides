@@ -29,6 +29,7 @@ comments on configuration parameters and other details**
         - [VM Template Setup](./guides/proxmox/vm-template-setup)
     - TrueNAS
         - [TLS Certificates Setup](./guides/truenas/tls-certificates-setup)
+        - [Virtual Machine Setup](./guides/truenas/virtual-machine-setup)
     - Other
         - [OpenSSH Configuration](./guides/other/openssh-configuration)
         - [Wake-on-LAN (WoL) Setup](./guides/other/wake-on-lan)
