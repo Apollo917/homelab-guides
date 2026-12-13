@@ -6,7 +6,7 @@
 ## 1. System updates
 
 - Update the system
-    - `sudo apt update && sudo apt upgrade`
+    - `sudo apt update && sudo apt full-upgrade`
 
 ## 2. Create a non-root sudo user
 

@@ -31,7 +31,7 @@ Let’s Encrypt), and provide features such as load balancing, middleware suppor
     - [Traefik static config](./resources/configs/traefik.yml)
     - [Traefik dynamic configs](./resources/configs/dynamic)
 9. Install the `htpasswd` utility
-    - `sudo apt-get install apache2-utils`
+    - `sudo apt install apache2-utils`
 10. Generate and set a password for Basic Auth
     - `htpasswd -nB <USERNAME>`
     - Replace `<LOGIN_PASSWORD>` with the generated value in
