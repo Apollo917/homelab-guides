@@ -32,7 +32,8 @@ monitor and paired with Prometheus and Grafana to build dashboards and alerts
    owned by root — the service user only needs to execute the binary, not modify it
     - `sudo cp node_exporter_files/node_exporter /usr/local/bin/`
     - `sudo chown root:root /usr/local/bin/node_exporter`
-7. Create Node Exporter Service — use the [service file](node_exporter.service) from the Configs section as a template
+7. Create Node Exporter Service — use the [service file](./node_exporter.service) from the Configs section as a
+   template
     - `sudo nano /etc/systemd/system/node_exporter.service`
     - `sudo chmod 644 /etc/systemd/system/node_exporter.service`
 8. Reload systemd, then enable and start Node Exporter

@@ -23,7 +23,7 @@ external DNS provider or editing `/etc/hosts` on every machine.
 5. Create the `systemd-resolved` drop-in config directory
     - `sudo mkdir -p /etc/systemd/resolved.conf.d`
 6. Create the `/etc/systemd/resolved.conf.d/bind9.conf` file with the contents of the
-   [resources/resolved.conf.d/bind9.conf](resources/resolved.conf.d/bind9.conf) file to avoid a port 53 conflict —
+   [resources/resolved.conf.d/bind9.conf](./resources/resolved.conf.d/bind9.conf) file to avoid a port 53 conflict —
    `systemd-resolved` runs a DNS stub listener on port 53 by default, which prevents Bind9 from binding to the same port
     - `DNS=127.0.0.1` — redirects system DNS resolution to Bind9
     - `DNSStubListener=no` — disables the stub listener, freeing port 53 for Bind9

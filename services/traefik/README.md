@@ -21,7 +21,7 @@ Let’s Encrypt), and provide features such as load balancing, middleware suppor
     - `printf "<CLOUDFLARE_DNS_API_TOKEN>" | docker secret create cf_dns_api_token -`
 4. Create the Traefik root directory
     - `mkdir -p ~/docker/traefik`
-5. Move the contents of the [resources](resources) directory into the Traefik root directory
+5. Move the contents of the [resources](./resources) directory into the Traefik root directory
 6. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — used to route traffic and issue TLS certificates for
       services under this domain. Traefik will be accessible at traefik.<DOMAIN_NAME>

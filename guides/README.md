@@ -23,6 +23,7 @@ dedicated section
 
 - [TLS Certificates Setup](./truenas/tls-certificates-setup)
 - [Virtual Machine Setup](./truenas/virtual-machine-setup)
+- [TrueNAS PostgreSQL Disk Setup for VM](./truenas/postgresql-disk-setup-for-vm)
 
 ## Other
 
