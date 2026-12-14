@@ -122,7 +122,7 @@ Host github.com-work
 ```
 
 Both blocks point to the same `HostName`, but the alias in the `Host` field controls which key is used. When cloning
-or pushing, use the alias instead of the real hostname. See [`resources/cfg/work.config`](resources/cfg/work.config)
+or pushing, use the alias instead of the real hostname. See [`resources/cfg/work.config`](./resources/cfg/work.config)
 for a full example:
 
 ```bash
@@ -135,12 +135,12 @@ git clone git@github.com-work:work-org/repo.git
 
 ## Materials
 
-The [`resources/`](resources) directory mirrors the proposed `~/.ssh/` structure and can be used as a starting point:
+The [`resources/`](./resources) directory mirrors the proposed `~/.ssh/` structure and can be used as a starting point:
 
-- [`resources/config`](resources/config) — main config with the `include` directive
-- [`resources/cfg/example.config`](resources/cfg/example.config) — example host config file
-- [`resources/cfg/work.config`](resources/cfg/work.config) — example showing multiple keys for the same host
-- [`resources/keys/`](resources/keys) — directory for storing SSH keys
+- [`resources/config`](./resources/config) — main config with the `include` directive
+- [`resources/cfg/example.config`](./resources/cfg/example.config) — example host config file
+- [`resources/cfg/work.config`](./resources/cfg/work.config) — example showing multiple keys for the same host
+- [`resources/keys/`](./resources/keys) — directory for storing SSH keys
 
 ## Materials
 

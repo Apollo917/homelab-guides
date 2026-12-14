@@ -17,6 +17,8 @@ text editor.
 - Config file comments are intentional — they explain parameters and warn about pitfalls (e.g., when to switch the
   Let's Encrypt `caServer` from staging to production). Preserve them.
 - List items must not end with a period.
+- Relative Markdown links to files or directories within the repo must start with `./` (or `../` when going up), never
+  a bare path — e.g. `[compose.yml](./resources/compose.yml)`, not `[compose.yml](resources/compose.yml)`
 - Package management commands: use `apt` in manual guide steps where applicable (e.g. `apt update`, `apt install`,
   `apt full-upgrade`); use `apt-get` only in automation scripts (Dockerfiles, cron jobs, CI, provisioning scripts)
   because `apt` has no stable CLI interface for scripting

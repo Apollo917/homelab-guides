@@ -12,7 +12,7 @@ with Docker and many popular self-hosted applications
 1. Create the Homepage root directory
     - `mkdir -p ~/docker/homepage`
 2. Move the contents of the [resources](./resources) directory into the Homepage root directory
-3. Set [compose.yml](resources/compose.yml) file property values
+3. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — Homepage will be accessible at
       homepage.<DOMAIN_NAME>
     - **<UID>**: the ID of the user that owns the `config` directory (`id -u`)

@@ -15,8 +15,8 @@ in a clean self-hosted web UI
 
 1. Create the IT-TOOLS root directory
     - `mkdir ~/docker/it-tools`
-2. Move the contents of the [resources](resources) directory into the IT-TOOLS root directory
-3. Set [compose.yml](resources/compose.yml) file property values
+2. Move the contents of the [resources](./resources) directory into the IT-TOOLS root directory
+3. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — IT-TOOLS will be accessible at tools.<DOMAIN_NAME>
     - **<HOST_NAME>**: the host name of your Swarm node
 4. Navigate to the IT-TOOLS root directory and launch the IT-TOOLS service

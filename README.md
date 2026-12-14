@@ -30,6 +30,7 @@ comments on configuration parameters and other details**
     - TrueNAS
         - [TLS Certificates Setup](./guides/truenas/tls-certificates-setup)
         - [Virtual Machine Setup](./guides/truenas/virtual-machine-setup)
+        - [TrueNAS PostgreSQL Disk Setup for VM](./guides/truenas/postgresql-disk-setup-for-vm)
     - Other
         - [OpenSSH Configuration](./guides/other/openssh-configuration)
         - [Wake-on-LAN (WoL) Setup](./guides/other/wake-on-lan)

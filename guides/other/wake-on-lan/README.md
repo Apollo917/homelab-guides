@@ -17,9 +17,9 @@ running a backup job, or to access a machine remotely without leaving it running
         - The output shows two lines — `Supports Wake-on` lists the available modes, `Wake-on` shows the current mode
         - `g` means magic packet (what you want); `d` means disabled
         - If `g` is not listed under `Supports Wake-on`, the NIC does not support WoL and the steps below will not work
-3. Edit [wol.service](wol.service) — replace `enp1s0` on the `ExecStart` line with your NIC name from step 1
+3. Edit [wol.service](./wol.service) — replace `enp1s0` on the `ExecStart` line with your NIC name from step 1
 4. Create a new service to automatically enable WoL on system startup
-    - Copy [wol.service](wol.service) into `/etc/systemd/system/` directory
+    - Copy [wol.service](./wol.service) into `/etc/systemd/system/` directory
 5. Reload systemctl so it will pick up the newly created service
     - `sudo systemctl daemon-reload`
 6. Start and enable the service

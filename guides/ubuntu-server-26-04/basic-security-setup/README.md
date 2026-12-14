@@ -89,7 +89,8 @@
     - `sudo systemctl enable --now fail2ban`
 3. Verify the service is running
     - `sudo systemctl status fail2ban`
-4. Copy the minimal [jail.local](jail.local) config file into the **Fail2ban** root directory `/etc/fail2ban` on the host
+4. Copy the minimal [jail.local](./jail.local) config file into the **Fail2ban** root directory `/etc/fail2ban` on the
+   host
     - ⚠️ Never edit the default `jail.conf`
     - ⚠️ Edit `ignoreip` in `jail.local` to add your own IP or subnet — otherwise you risk banning yourself
     - **Fail2ban** uses your firewall to block IPs; if you’re using UFW, make sure it’s active

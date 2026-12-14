@@ -10,7 +10,8 @@
     - `sudo cat /etc/netplan/*.yaml`
     - Leave these files in place: netplan merges all `*.yaml` files in alphabetical order, and later files override
       earlier ones, so the new `99-static.yaml` file takes precedence
-3. Create the `/etc/netplan/99-static.yaml` file with the contents of the example [99-static.yaml](99-static.yaml) file
+3. Create the `/etc/netplan/99-static.yaml` file with the contents of the example [99-static.yaml](./99-static.yaml)
+   file
     - `sudo nano /etc/netplan/99-static.yaml`
     - Replace `<INTERFACE_NAME>` with the interface key from step 2 (use the same key, otherwise netplan treats it as a
       second definition of the same interface)
