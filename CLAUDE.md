@@ -54,6 +54,9 @@ When adding or editing any file, check for:
 - **Numbered steps** — setup guides use ordered lists; keep steps atomic (one action per step).
 - **Internal links** — verify that all Markdown links pointing to other files or directories within the repo resolve to
   paths that actually exist.
+- **Guide discoverability** — every guide must be linked from the root `README.md` (under "Repository structure") and
+  from the `README.md` of its section directory, if such a file exists (e.g. `services/README.md`, `guides/README.md`).
+  Keep the entries in the same order as the surrounding list (alphabetical where the list is alphabetical)
 - **Browser verification step** — setup guides for services that expose a web UI, no matter how it is exposed (behind a
   reverse proxy such as Traefik, a published port, etc.), must include a step that tells the user to open the service
   URL in the browser to confirm it works, e.g. ``Open `https://<SUBDOMAIN>.<DOMAIN_NAME>` in your browser`` or

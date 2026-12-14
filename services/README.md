@@ -4,10 +4,12 @@ Setup guides for homelab services
 
 ## Services
 
+- [Adminer](./adminer)
 - [Arcane](./arcane)
 - [Bind9](./bind9)
 - [Homepage](./homepage)
 - [IT-TOOLS](./it-tools)
+- [PostgreSQL](./postgres)
 - [Traefik](./traefik)
 
 ## Contract
