@@ -35,6 +35,7 @@ comments on configuration parameters and other details**
         - [OpenSSH Configuration](./guides/other/openssh-configuration)
         - [Wake-on-LAN (WoL) Setup](./guides/other/wake-on-lan)
 - [Services setup guides](./services)
+    - [Adminer](./services/adminer)
     - [Arcane](./services/arcane)
     - [Bind9](./services/bind9)
     - [Homepage](./services/homepage)
