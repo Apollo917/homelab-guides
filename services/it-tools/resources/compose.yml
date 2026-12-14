@@ -1,6 +1,6 @@
 services:
   app:
-    image: corentinth/it-tools:2024.10.22-7ca5933
+    image: sharevb/it-tools:2026.11.22
     networks:
       - reverse-proxy # Same network as for Traefik
     deploy:
@@ -12,7 +12,7 @@ services:
       labels:
         # Traefik integration
         - "traefik.enable=true"
-        - "traefik.http.services.tools.loadBalancer.server.port=80"
+        - "traefik.http.services.tools.loadBalancer.server.port=8080"
         - "traefik.http.routers.tools.service=tools"
         - "traefik.http.routers.tools.tls.certresolver=cloudflare"
         - "traefik.http.routers.tools.entrypoints=private-https"

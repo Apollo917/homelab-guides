@@ -6,6 +6,11 @@ in a clean self-hosted web UI
 > **Note:** this guide assumes the [Traefik](../traefik) reverse proxy is already up and running — the provided
 > configuration does not publish any ports, so without Traefik IT-TOOLS will not be accessible
 
+> **Note:** the original [IT-Tools](https://github.com/CorentinTh/it-tools) project by CorentinTh is no longer
+> maintained — as of the end of 2026, it has not received updates for about two years. This guide focuses on the
+> [community-maintained fork](https://github.com/sharevb/it-tools) by sharevb, which is actively supported and carries
+> the project forward
+
 ## Setup
 
 1. Create the IT-TOOLS root directory
@@ -24,5 +29,9 @@ in a clean self-hosted web UI
 
 ## Materials
 
-- [Repository](https://github.com/CorentinTh/it-tools?tab=readme-ov-file)
-- [Docker Hub](https://hub.docker.com/r/corentinth/it-tools)
+- sharevb IT-Tools
+    - [sharevb IT-Tools Repository](https://github.com/sharevb/it-tools)
+    - [sharevb IT-Tools Docker Hub](https://hub.docker.com/r/sharevb/it-tools/tags)
+- CorentinTh IT-Tools (not maintained)
+    - [CorentinTh IT-Tools Repository](https://github.com/CorentinTh/it-tools?tab=readme-ov-file)
+    - [CorentinTh IT-Tools Docker Hub](https://hub.docker.com/r/corentinth/it-tools)
