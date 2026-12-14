@@ -39,6 +39,7 @@ comments on configuration parameters and other details**
     - [Bind9](./services/bind9)
     - [Homepage](./services/homepage)
     - [IT-TOOLS](./services/it-tools)
+    - [PostgreSQL](./services/postgres)
     - [Traefik](./services/traefik)
 
 ## Purpose

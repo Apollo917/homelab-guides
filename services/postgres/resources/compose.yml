@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:18
+    user: <UID>:<GID>
+    volumes:
+      - /etc/passwd:/etc/passwd:ro
+      - ./data:/var/lib/postgresql
+    environment:
+      TZ: UTC
+      PGTZ: UTC
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_pwd
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --locale-provider=icu --icu-locale=und"
+    secrets:
+      - postgres_pwd
+    networks:
+      - databases
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 1m
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == <HOST_NAME>
+
+networks:
+  databases:
+    external: true
+
+secrets:
+  postgres_pwd:
+    external: true

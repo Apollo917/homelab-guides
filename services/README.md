@@ -8,6 +8,7 @@ Setup guides for homelab services
 - [Bind9](./bind9)
 - [Homepage](./homepage)
 - [IT-TOOLS](./it-tools)
+- [PostgreSQL](./postgres)
 - [Traefik](./traefik)
 
 ## Contract

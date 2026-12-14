@@ -1,0 +1,57 @@
+# PostgreSQL
+
+**PostgreSQL** (or simply Postgres) is a free, open-source relational database system with over 30 years of active
+development. It is known for its reliability, standards-compliant SQL, and rich feature set, including transactions,
+JSON support, full-text search, and a large extension ecosystem
+
+> **Note:** this guide sets up a single PostgreSQL instance on a single node — it is not a high-availability or
+> replicated setup. The database files live in a local directory, so the service is pinned to one Swarm node and will
+> not fail over if that node goes down. Services on other nodes can still reach PostgreSQL through the `databases`
+> overlay network
+
+## Setup
+
+1. Create a Docker overlay network for databases
+    - `docker network create --driver overlay --attachable databases`
+    - Every service that needs PostgreSQL access (e.g. an application stack) must join this network — the database is
+      deliberately not attached to the `reverse-proxy` network
+2. Generate a password for the `postgres` superuser and copy the output
+    - `openssl rand -hex 32`
+3. Create the Docker secret from the generated password
+    - `printf "<POSTGRES_PASSWORD>" | docker secret create postgres_pwd -`
+    - Save the password in a password manager — a Docker secret cannot be read back after creation
+4. Create the PostgreSQL root directory
+    - `mkdir -p ~/docker/postgres`
+5. Move the contents of the [resources](./resources) directory into the PostgreSQL root directory
+6. Remove the `.gitkeep` placeholder file from the `data` directory so that it is empty on the first start
+    - `rm ~/docker/postgres/data/.gitkeep`
+7. (Optional) Make the current user the owner of a data directory
+    - `sudo chown $(id -u):$(id -g) <DATA_DIR>`
+8. Set [compose.yml](./resources/compose.yml) file property values
+    - **<UID>**: the ID of the user that will own the PostgreSQL files (`id -u`)
+    - **<GID>**: the ID of the group that will own the PostgreSQL files (`id -g`)
+    - **<HOST_NAME>**: the hostname of the Swarm node that stores the database files (`docker node ls`) — PostgreSQL
+      is pinned to this node because its data lives in a local directory
+9. Navigate to the PostgreSQL root directory and launch the PostgreSQL stack
+    - `docker stack deploy -c compose.yml postgres`
+10. Check that the PostgreSQL service is up and running
+    - `docker service ls`
+11. Check the PostgreSQL Docker service logs for errors
+    - `docker service logs postgres_db`
+    - The first start should end with `database system is ready to accept connections`
+12. Check that the container is healthy
+    - Run this and the next step on the node set as `<HOST_NAME>` — `docker ps` and `docker exec` only see the
+      containers of the local node
+    - `docker ps --filter name=postgres_db`
+    - The status should show `(healthy)`
+13. Connect to the database and check the time zone, encoding, and locale settings
+    - `docker exec -it $(docker ps -q --filter name=postgres_db) psql -U postgres`
+    - `SHOW timezone;` should return `UTC`
+    - `SELECT datname, pg_encoding_to_char(encoding) AS encoding, datlocprovider, datlocale FROM pg_database;` should
+      show `UTF8`, the `i` (ICU) provider, and the `und` locale
+
+## Materials
+
+- [PostgreSQL Website](https://www.postgresql.org/)
+- [PostgreSQL Docs](https://www.postgresql.org/docs/)
+- [PostgreSQL Docker Hub](https://hub.docker.com/_/postgres)
