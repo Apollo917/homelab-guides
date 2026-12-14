@@ -1,7 +1,7 @@
 services:
 
   dockerproxy:
-    image: ghcr.io/tecnativa/docker-socket-proxy:v0.4.2
+    image: ghcr.io/tecnativa/docker-socket-proxy:lts
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro # Mounted as read-only
     environment:
