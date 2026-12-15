@@ -27,5 +27,6 @@ dedicated section
 
 ## Other
 
+- [Intel NIC Bug Fixes](./other/intel-nic-bug-fix)
 - [OpenSSH Configuration](./other/openssh-configuration)
 - [Wake-on-LAN (WoL) Setup](./other/wake-on-lan)

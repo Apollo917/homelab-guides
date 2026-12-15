@@ -51,26 +51,14 @@
           ```
         - Save changes and execute `update-initramfs -u -k all`
         - Reboot the system
-6. Disable specific offloading features in the NIC driver
-    - **Note:** Some NICs hang or drop connections during high-throughput transfers (e.g., large file copies over SMB)
-      when used in PCIe passthrough. This is caused by TSO (TCP Segmentation Offload) and GSO (Generic Segmentation
-      Offload) incompatibilities in the passthrough context. Disabling these features resolves the issue
-    - Identify your physical NIC name by `ip link show` command execution
-    - Replace `<NIC_NAME>` with the actual interface name of your NIC (e.g. `nic0`)
-    - To resolve this bug, apply the following fix:
-        - Open `/etc/network/interfaces`
-        - Locate the stanza corresponding to your physical NIC name (e.g., `iface nic0 inet manual`)
-        - Add `post-up ethtool -K <NIC_NAME> tso off gso off` the stanza from the previous step
-            - Use a tab offset before adding
-        - Apply the changes live by running `ifreload -a` or rebooting the Proxmox host
-7. Update the root password
+6. Update the root password
     - Execute `passwd`
     - **Note:** This step is optional — skip it if the current password already meets your security requirements
-8. Add a non-root admin user and a group for them
+7. Add a non-root admin user and a group for them
     - Avoiding direct use of the root account reduces the risk of accidental or malicious system-wide changes
     - See [How to Add and Delete Users on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-add-and-delete-users-on-ubuntu-20-04)
     for reference — the commands apply to Proxmox as well
-9. Register the new user within Proxmox
+8. Register the new user within Proxmox
     - Proxmox has its own user management system separate from the OS. The OS user created in the previous step needs
       to be registered in Proxmox to be able to log in to the web UI
     - Register a new user
@@ -78,15 +66,15 @@
         - Add permissions to the created user group
         - Assign the users group to the newly created user
         - See [Proxmox VE - User Management](https://youtu.be/frnILOGmATs?si=Vo6SwBF2jyKmAW4J) for a walkthrough
-10. Set up SSH access
-    - Since Proxmox is Debian-based, the SSH key setup Ubuntu 24.04 security guide is largely applicable here. See
-      [Basic Security Setup](../../ubuntu-server-26-04/basic-security-setup/README.md) for reference
-11. Set up SSL Certificates
+9. Set up SSH access
+   - Since Proxmox is Debian-based, the SSH key setup Ubuntu 24.04 security guide is largely applicable here. See
+     [Basic Security Setup](../../ubuntu-server-26-04/basic-security-setup/README.md) for reference
+10. Set up SSL Certificates
     - By default, Proxmox uses a self-signed certificate which causes browser warnings. Setting up a trusted SSL
       certificate eliminates these warnings and secures the web UI with proper HTTPS
     - See [Secure Proxmox with LetsEncrypt HTTPS Certificates Validated with Cloudflare DNS](https://youtu.be/2_PhwHOxytM?si=PEtQS6PFgpw01mHJ)
     for a walkthrough
-12. Set up the Proxmox Firewall
+11. Set up the Proxmox Firewall
     - The Proxmox firewall controls traffic to the host and all VMs/containers, allowing you to restrict access to
       management interfaces and services to trusted networks only
     - To enable and configure it, navigate to `Datacenter > Firewall`
