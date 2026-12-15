@@ -39,10 +39,16 @@ entryPoints:
           permanent: true
   private-https:
     address: :443
+    transport:
+      respondingTimeouts:
+        # Maximum duration for reading an entire request, including the body (60s by default).
+        # Increased so that large uploads, such as image layers pushed to a container registry, are not cut off
+        readTimeout: 600s
     http:
       aliasHeadersStrategy: delete
       encodedCharacters:
-        allowEncodedSlash: false
+        # Allowed because some web UIs use encoded slashes in their URLs (e.g. Zot image pages: /image/team%2Fapp)
+        allowEncodedSlash: true
         allowEncodedBackSlash: false
         allowEncodedNullCharacter: false
         allowEncodedSemicolon: false

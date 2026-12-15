@@ -1,0 +1,46 @@
+services:
+  app:
+    image: ghcr.io/project-zot/zot:v2.1.24
+    user: <UID>:<GID>
+    volumes:
+      - ./config/config.json:/etc/zot/config.json:ro
+      - ./data:/var/lib/registry
+    secrets:
+      - zot_htpasswd # Registry users and their password hashes, the path is set in config.json
+    networks:
+      - reverse-proxy
+    healthcheck:
+      # The binary name depends on the CPU architecture of the node:
+      #   x86-64 (amd64): /usr/local/bin/zot-linux-amd64
+      #   ARM (arm64): /usr/local/bin/zot-linux-arm64
+      # With the wrong name the health check always fails, and Docker Swarm keeps restarting the service
+      test: [ "CMD", "/usr/local/bin/zot-linux-amd64", "healthcheck", "/etc/zot/config.json" ]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == <HOST_NAME>
+      labels:
+        # Traefik integration
+        - "traefik.enable=true"
+        - "traefik.http.services.zot.loadBalancer.server.port=5000"
+        - "traefik.http.routers.zot.service=zot"
+        - "traefik.http.routers.zot.tls.certresolver=cloudflare"
+        - "traefik.http.routers.zot.entrypoints=private-https"
+        - "traefik.http.routers.zot.rule=Host(`registry.<DOMAIN_NAME>`)"
+        # (Optional) Homepage integration
+        - "homepage.group=<GROUP_NAME>"
+        - "homepage.name=Zot"
+        - "homepage.icon=zot-registry"
+        - "homepage.href=https://registry.<DOMAIN_NAME>"
+networks:
+  reverse-proxy:
+    external: true
+secrets:
+  zot_htpasswd:
+    external: true
