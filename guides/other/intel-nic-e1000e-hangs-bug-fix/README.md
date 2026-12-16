@@ -1,10 +1,10 @@
-# Intel NIC Bug Fixes
+# Intel NIC e1000e Hangs Bug Fix
 
-## Intel NIC Hang Under Load Bug Fix
-
-NICs hang or drop connections during high-throughput transfers (e.g., large file copies over SMB) when used in PCIe
-passthrough. This is caused by TSO (TCP Segmentation Offload), GSO (Generic Segmentation Offload), and GRO (Generic
-Receive Offload) incompatibilities in the passthrough context. Disabling these features resolves the issue
+Intel NICs that use the `e1000e` driver (e.g., I217, I218, I219, 82574L) can hang or drop connections under high
+throughput (e.g., large file copies over SMB). The kernel log usually shows `Detected Hardware Unit Hang`. Other Intel
+drivers (e.g., `igc`, `ixgbe`) may show similar symptoms. This is caused by buggy TSO (TCP Segmentation Offload), GSO
+(Generic Segmentation Offload), and GRO (Generic Receive Offload) handling in the driver and hardware. Disabling these
+features resolves the issue
 
 1. Identify your physical NIC name by running the `ip link show` command
 2. Replace `<NIC_NAME>` with the actual interface name of your NIC (e.g., `nic0`)
