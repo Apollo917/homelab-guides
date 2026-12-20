@@ -95,8 +95,9 @@ server settings. Without it, the page is disabled, so create it as a secret and 
       Vaultwarden is pinned to this node because its data lives in a local directory
     - **<EMAIL_1>,<EMAIL_2>**: the email addresses of the users allowed to create organizations — leave the value empty
       to allow all users
-    - **<GROUP_NAME>**: the Homepage group the Vaultwarden tile is placed in — remove the Homepage labels if you do not
-      use Homepage
+    - **<GROUP_NAME>**: the Homepage group the Vaultwarden tile is placed in — use a group name from your Homepage
+      configuration; if Homepage has no such group, it is created automatically with the default Homepage settings.
+      Remove the Homepage labels if you do not use Homepage
 5. Navigate to the Vaultwarden root directory and launch the Vaultwarden stack
     - `docker stack deploy -c compose.yml vaultwarden`
 6. Check that the Vaultwarden service is up and running
