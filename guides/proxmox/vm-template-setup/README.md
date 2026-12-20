@@ -174,6 +174,16 @@ their default values:
 > Install the QEMU guest agent in every new VM before anything else, so Proxmox can show its IP addresses and shut it
 > down gracefully. See [QEMU guest agent installation](../../ubuntu-server-26-04/qemu-guest-agent-installation/README.md)
 
+> To check whether a VM is a linked or a full clone, run this command in the Proxmox node shell. It lists the logical
+> volumes (VM disks) of the default `local-lvm` (LVM-thin) storage:
+>
+> ```bash
+> lvs -a -o lv_name,vg_name,lv_size,origin,pool_lv
+> ```
+>
+> A disk of a linked clone has the template disk (e.g. `base-<TEMPLATE_VM_ID>-disk-0`) in the `Origin` column, while the
+> `Origin` column of a full clone disk is empty, as it is independent of the template
+
 ## Materials
 
 ### YouTube
