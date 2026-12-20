@@ -1,0 +1,33 @@
+global:
+  # Default interval between scrapes, used by every job that does not set its own scrape_interval
+  scrape_interval: 1m
+
+# The jobs below are examples — adjust them to your own hosts and services
+scrape_configs:
+  # Example: DNS-based discovery of node-exporter instances
+  # The DNS records are the list of hosts Prometheus scrapes. Put several IP addresses under a single A record, and
+  # Prometheus will resolve the name to all of them and scrape each one. Adding or removing a host is then just a DNS
+  # change, with no need to edit this file or restart Prometheus
+  - job_name: dns-based
+    scrape_interval: 30s
+    dns_sd_configs:
+      - names:
+          # A record that resolves to the IP addresses of all the hosts running node-exporter
+          - "node-exporter.exporters.example.com"
+        type: A
+        # Port the exporter listens on (the same port is used for every resolved address)
+        port: 9100
+        # How often the DNS name is re-resolved to pick up added or removed hosts
+        refresh_interval: "10m"
+  # Example: Traefik metrics
+  # Works only if the Traefik metrics are enabled (the `metrics` entrypoint on port 8082 and the `metrics.prometheus`
+  # block in traefik.yml), otherwise the target will be reported as down. The name is the Swarm service DNS name
+  # (<STACK_NAME>_<SERVICE_NAME>), resolvable because both services share the reverse-proxy network
+  - job_name: traefik
+    scrape_interval: 30s
+    dns_sd_configs:
+      - names:
+          - "traefik_proxy"
+        type: A
+        port: 8082
+        refresh_interval: "10m"

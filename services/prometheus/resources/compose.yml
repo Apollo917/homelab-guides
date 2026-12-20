@@ -1,0 +1,43 @@
+services:
+  app:
+    image: prom/prometheus:v3.17.0
+    user: <UID>:<GID>
+    # Overriding the command replaces the image defaults, so all the flags must be listed:
+    #   --config.file: path to the config inside the container (mounted below)
+    #   --storage.tsdb.path: where the time-series database is stored (mounted below)
+    #   --storage.tsdb.retention.time: how long the data is kept, older data is deleted
+    #   --web.enable-remote-write-receiver: (optional) enables the /api/v1/write endpoint that accepts pushed metrics
+    #     (remote write) — keep it if you use Grafana Alloy (or another agent) to push metrics to Prometheus instead of
+    #     having them scraped, otherwise remove it
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.enable-remote-write-receiver"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./data:/prometheus
+    networks:
+      - reverse-proxy
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == <HOST_NAME>
+      labels:
+        # Traefik integration
+        - "traefik.enable=true"
+        - "traefik.http.services.prometheus.loadBalancer.server.port=9090"
+        - "traefik.http.routers.prometheus.service=prometheus"
+        - "traefik.http.routers.prometheus.tls.certresolver=cloudflare"
+        - "traefik.http.routers.prometheus.entrypoints=private-https"
+        - "traefik.http.routers.prometheus.rule=Host(`prometheus.<DOMAIN_NAME>`)"
+        # (Optional) Homepage integration
+        - "homepage.group=<GROUP_NAME>"
+        - "homepage.name=Prometheus"
+        - "homepage.icon=prometheus"
+        - "homepage.href=https://prometheus.<DOMAIN_NAME>"
+networks:
+  reverse-proxy:
+    external: true

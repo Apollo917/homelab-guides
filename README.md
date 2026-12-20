@@ -42,6 +42,7 @@ comments on configuration parameters and other details**
     - [Homepage](./services/homepage)
     - [IT-TOOLS](./services/it-tools)
     - [PostgreSQL](./services/postgres)
+    - [Prometheus](./services/prometheus)
     - [Traefik](./services/traefik)
     - [Vaultwarden](./services/vaultwarden)
 
