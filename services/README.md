@@ -11,6 +11,7 @@ Setup guides for homelab services
 - [IT-TOOLS](./it-tools)
 - [PostgreSQL](./postgres)
 - [Traefik](./traefik)
+- [Vaultwarden](./vaultwarden)
 
 ## Contract
 

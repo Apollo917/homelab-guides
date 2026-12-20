@@ -31,3 +31,5 @@ with Docker and many popular self-hosted applications
 - [Homepage Website](https://gethomepage.dev/)
 - [Homepage GitHub Repository](https://github.com/gethomepage/homepage)
 - [Homepage Docker Hub](https://hub.docker.com/r/gethomepage/homepage)
+- [Homepage Settings Docs](https://gethomepage.dev/configs/settings/)
+- [Homepage supported icons](https://dashboardicons.com/)
