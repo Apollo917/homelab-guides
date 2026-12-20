@@ -20,13 +20,20 @@ URL in the next step
 #### PostgreSQL
 
 - Create the user with a password: `CREATE USER <DB_USER> WITH PASSWORD '<DB_PASSWORD>';`
-- Create the database: `CREATE DATABASE <DB_NAME>;`
+- Create the database: `CREATE DATABASE <DB_NAME> TEMPLATE template0 ENCODING 'UTF8' LOCALE_PROVIDER icu ICU_LOCALE 'und';`
+    - `UTF8` encoding stores any Unicode text, including Cyrillic, Greek, CJK, and emoji
+    - The ICU `und` (root) locale is language-neutral and sorts Cyrillic and other non-Latin scripts correctly. It
+      matches the cluster defaults of the [PostgreSQL](../postgres) guide
+    - `TEMPLATE template0` is required to set an encoding and locale that differ from the `template1` defaults
 - Make the user the owner of the database: `ALTER DATABASE <DB_NAME> OWNER TO <DB_USER>;`
 
 #### MySQL and MariaDB
 
 - Create the user with a password: `CREATE USER '<DB_USER>'@'%' IDENTIFIED BY '<DB_PASSWORD>';`
-- Create the database: `CREATE DATABASE <DB_NAME> CHARACTER SET utf8mb4;`
+- Create the database: `CREATE DATABASE <DB_NAME> CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+    - `utf8mb4` is the full UTF-8 character set (the legacy `utf8` alias is limited to 3 bytes and cannot store emoji)
+    - `utf8mb4_unicode_ci` is a case-insensitive Unicode collation that sorts Cyrillic and other scripts correctly and
+      is supported by both MySQL and MariaDB
 - Give the user full access to the database: `GRANT ALL PRIVILEGES ON <DB_NAME>.* TO '<DB_USER>'@'%';`
     - MySQL and MariaDB have no database owner, so granting all privileges on the database is the equivalent
     - `'%'` allows the user to connect from any host, which is needed because the connection comes from another
@@ -37,31 +44,39 @@ URL in the next step
 Vaultwarden persists its data (user accounts, encrypted vault items, folders, collections, organizations, and devices)
 in a database, so it needs a database connection URL
 
-1. Create the file `db_url` with the connection URL as its content
+1. Compose the connection URL from the user, password, and database name created in the previous step
     - **NOTE: URL-encode the database password to prevent errors**
     - PostgreSQL URL format: `postgresql://<DB_USER>:<DB_PASSWORD>@<DB_HOST>[:<DB_PORT>]/<DB_NAME>`
     - MySQL URL format: `mysql://<DB_USER>:<DB_PASSWORD>@<DB_HOST>[:<DB_PORT>]/<DB_NAME>`
     - MariaDB URL format: `mariadb://<DB_USER>:<DB_PASSWORD>@<DB_HOST>[:<DB_PORT>]/<DB_NAME>`
     - **<DB_HOST>**: the full name of the database service in the `databases` network (e.g. `postgres_db`)
     - **<DB_PORT>**: optional — omit it to use the default port of your database
-2. Create the Docker secret from the file
+2. Create the file `db_url` with the composed URL as its content
+    - the secret is created from a file so that the password does not end up in the shell history
+3. Create the Docker secret from the file
     - `cat db_url | docker secret create vaultwarden_db_url -`
+4. Remove the temporary file
+    - `rm db_url`
 
 ### 3. Set up an admin token secret
 
 The admin token is the password for the Vaultwarden admin page (`/admin`), where you manage users, organizations, and
 server settings. Without it, the page is disabled, so create it as a secret and store only its Argon2 hash
 
-1. Install `argon2`
-2. Generate the hash of your admin password and copy the output
+1. Come up with an admin password (this is the admin token) and save it in a password manager or another safe place
+    - This is the raw password you type on the admin page — it cannot be recovered from the hash later
+2. Install `argon2`
+3. Generate the Argon2 hash of that password and copy the output
     - `echo -n '<ADMIN_PASSWORD>' | argon2 "$(openssl rand -base64 32)" -e -id -k 65540 -t 3 -p 4`
-    - Save the password in a password manager — you need it to sign in to the admin page, and it cannot be recovered
-      from the hash
-3. Create the file `token` with the generated hash as its content
-    - the secret is created from a file to preserve the `$` characters, which would otherwise be replaced
-4. Create the Docker secret from the file
+    - The output is only the hash — it goes into the Docker secret, not into the password manager
+4. Create the file `token` with the generated hash as its content
+    - the secret is created from a file to preserve the `$` characters, which would otherwise be replaced, and so that
+      the hash does not end up in the shell history
+5. Create the Docker secret from the file
     - `cat token | docker secret create vaultwarden_admin_token -`
-5. NOTE: you can check the Swarm secret value after deploying the stack
+6. Remove the temporary file
+    - `rm token`
+7. NOTE: you can check the Swarm secret value after deploying the stack
     - get the Docker container name: `docker ps`
     - execute `docker exec -it <DOCKER_CONTAINER_NAME> cat /run/secrets/vaultwarden_admin_token`
 
