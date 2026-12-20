@@ -22,6 +22,13 @@ text editor.
 - Package management commands: use `apt` in manual guide steps where applicable (e.g. `apt update`, `apt install`,
   `apt full-upgrade`); use `apt-get` only in automation scripts (Dockerfiles, cron jobs, CI, provisioning scripts)
   because `apt` has no stable CLI interface for scripting
+- Docker secrets must be created from a temporary file, never by piping a literal value on the command line (e.g.
+  `printf "<VALUE>" | docker secret create ...`). Use three separate steps, one action each:
+    - Create the file `<FILE_NAME>` with the value as its content
+    - Create the Docker secret from the file: `cat <FILE_NAME> | docker secret create <SECRET_NAME> -`
+    - Remove the temporary file: `rm <FILE_NAME>`
+- Under every "create the temporary file" step, add one short sub-bullet explaining why: it is safer because the value
+  stays out of the shell history, and special characters (e.g. `$`, `!`, `"`) need no escaping
 
 ## Review Checklist
 

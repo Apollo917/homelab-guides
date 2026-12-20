@@ -17,41 +17,45 @@ Let’s Encrypt), and provide features such as load balancing, middleware suppor
     - **Zone:Read, DNS:Edit**
 2. Create a Docker overlay network for Traefik
     - `docker network create --driver overlay --attachable reverse-proxy`
-3. Create all required Docker Swarm secrets
-    - `printf "<CLOUDFLARE_DNS_API_TOKEN>" | docker secret create cf_dns_api_token -`
-4. Create the Traefik root directory
+3. Create the file `cf_token` with the Cloudflare API token as its content
+    - Safer, as the value stays out of the shell history, and special characters (e.g. `$`, `!`, `"`) need no escaping
+4. Create the Docker secret from the file
+    - `cat cf_token | docker secret create cf_dns_api_token -`
+5. Remove the temporary file
+    - `rm cf_token`
+6. Create the Traefik root directory
     - `mkdir -p ~/docker/traefik`
-5. Move the contents of the [resources](./resources) directory into the Traefik root directory
-6. Set [compose.yml](./resources/compose.yml) file property values
+7. Move the contents of the [resources](./resources) directory into the Traefik root directory
+8. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — used to route traffic and issue TLS certificates for
       services under this domain. Traefik will be accessible at traefik.<DOMAIN_NAME>
-7. Update the `<CLOUDFLARE_ACCOUNT_EMAIL_ADDRESS>` value in the [traefik.yml](./resources/configs/traefik.yml) file
-8. Adjust the Traefik configuration if needed
+9. Update the `<CLOUDFLARE_ACCOUNT_EMAIL_ADDRESS>` value in the [traefik.yml](./resources/configs/traefik.yml) file
+10. Adjust the Traefik configuration if needed
     - Traefik Docker image version
     - [Traefik static config](./resources/configs/traefik.yml)
     - [Traefik dynamic configs](./resources/configs/dynamic)
-9. Install the `htpasswd` utility
+11. Install the `htpasswd` utility
     - `sudo apt install apache2-utils`
-10. Generate and set a password for Basic Auth
+12. Generate and set a password for Basic Auth
     - `htpasswd -nB <USERNAME>`
     - Replace `<LOGIN_PASSWORD>` with the generated value in
       the [default dynamic config](./resources/configs/dynamic/_default.yml) file
-11. Set the correct permissions for **acme.json** (Let's Encrypt requires this file to have restricted permissions —
+13. Set the correct permissions for **acme.json** (Let's Encrypt requires this file to have restricted permissions —
     Traefik will fail to start without it)
     - `chmod 600 ~/docker/traefik/certs/acme.json`
-12. Navigate to the Traefik root Docker directory and launch the Traefik service
+14. Navigate to the Traefik root Docker directory and launch the Traefik service
     - `docker stack deploy -c compose.yml traefik`
-13. Check Traefik Docker service logs
+15. Check Traefik Docker service logs
     - `docker service logs traefik_proxy`
-14. If the Traefik Docker service logs contain no errors, switch Let’s Encrypt from **staging** to **production** in
+16. If the Traefik Docker service logs contain no errors, switch Let’s Encrypt from **staging** to **production** in
     the [traefik.yml](./resources/configs/traefik.yml) file
     - Comment out `caServer: https://acme-staging-v02.api.letsencrypt.org/directory` and uncomment
       `caServer: https://acme-v02.api.letsencrypt.org/directory`
-15. Empty the `~/docker/traefik/certs/acme.json` file so that the staging certificates are replaced with production
+17. Empty the `~/docker/traefik/certs/acme.json` file so that the staging certificates are replaced with production
     ones
-16. Restart the Traefik Docker service
+18. Restart the Traefik Docker service
     - `docker service update --force traefik_proxy`
-17. Verify the deployment
+19. Verify the deployment
     - Check the service is running: `docker service ls`
     - Open `https://traefik.<DOMAIN_NAME>` in your browser
     - **Note:** a DNS record must point `*.<DOMAIN_NAME>` to the IP address of the node where Traefik is running (e.g.

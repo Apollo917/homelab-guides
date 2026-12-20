@@ -52,7 +52,7 @@ in a database, so it needs a database connection URL
     - **<DB_HOST>**: the full name of the database service in the `databases` network (e.g. `postgres_db`)
     - **<DB_PORT>**: optional — omit it to use the default port of your database
 2. Create the file `db_url` with the composed URL as its content
-    - the secret is created from a file so that the password does not end up in the shell history
+    - Safer, as the value stays out of the shell history, and special characters (e.g. `$`, `!`, `"`) need no escaping
 3. Create the Docker secret from the file
     - `cat db_url | docker secret create vaultwarden_db_url -`
 4. Remove the temporary file
@@ -70,8 +70,7 @@ server settings. Without it, the page is disabled, so create it as a secret and 
     - `echo -n '<ADMIN_PASSWORD>' | argon2 "$(openssl rand -base64 32)" -e -id -k 65540 -t 3 -p 4`
     - The output is only the hash — it goes into the Docker secret, not into the password manager
 4. Create the file `token` with the generated hash as its content
-    - the secret is created from a file to preserve the `$` characters, which would otherwise be replaced, and so that
-      the hash does not end up in the shell history
+    - Safer, as the value stays out of the shell history, and special characters (e.g. `$`, `!`, `"`) need no escaping
 5. Create the Docker secret from the file
     - `cat token | docker secret create vaultwarden_admin_token -`
 6. Remove the temporary file
