@@ -29,6 +29,9 @@ Let’s Encrypt), and provide features such as load balancing, middleware suppor
 8. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — used to route traffic and issue TLS certificates for
       services under this domain. Traefik will be accessible at traefik.<DOMAIN_NAME>
+    - **<GROUP_NAME>**: the Homepage group the Traefik tile is placed in — use a group name from your Homepage
+      configuration; if Homepage has no such group, it is created automatically with the default Homepage settings.
+      Remove the Homepage labels if you do not use Homepage
 9. Update the `<CLOUDFLARE_ACCOUNT_EMAIL_ADDRESS>` value in the [traefik.yml](./resources/configs/traefik.yml) file
 10. Adjust the Traefik configuration if needed
     - Traefik Docker image version

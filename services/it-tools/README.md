@@ -19,6 +19,9 @@ in a clean self-hosted web UI
 3. Set [compose.yml](./resources/compose.yml) file property values
     - **<DOMAIN_NAME>**: the base domain name (e.g. example.com) — IT-TOOLS will be accessible at tools.<DOMAIN_NAME>
     - **<HOST_NAME>**: the host name of your Swarm node
+    - **<GROUP_NAME>**: the Homepage group the IT-TOOLS tile is placed in — use a group name from your Homepage
+      configuration; if Homepage has no such group, it is created automatically with the default Homepage settings.
+      Remove the Homepage labels if you do not use Homepage
 4. Navigate to the IT-TOOLS root directory and launch the IT-TOOLS service
     - `docker stack deploy -c compose.yml tools`
 5. Check that the IT-TOOLS service is up and running

@@ -34,8 +34,9 @@ vulnerability scans, and GitOps sync. It can also manage other Docker hosts thro
         - Several ranges can be listed, separated by commas; a single address must have a prefix length (e.g.
           `10.0.1.5/32`)
         - Do not use your whole LAN range — Arcane trusts the client IP sent by every address in this list
-    - **<GROUP_NAME>**: the Homepage group the Arcane tile is placed in — remove the Homepage labels if you do not use
-      Homepage
+    - **<GROUP_NAME>**: the Homepage group the Arcane tile is placed in — use a group name from your Homepage
+      configuration; if Homepage has no such group, it is created automatically with the default Homepage settings.
+      Remove the Homepage labels if you do not use Homepage
 9. Navigate to the Arcane root directory and launch the Arcane stack
     - `docker stack deploy -c compose.yml arcane`
 10. Check that the Arcane service is up and running

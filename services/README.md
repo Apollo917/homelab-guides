@@ -10,6 +10,7 @@ Setup guides for homelab services
 - [Homepage](./homepage)
 - [IT-TOOLS](./it-tools)
 - [PostgreSQL](./postgres)
+- [Prometheus](./prometheus)
 - [Traefik](./traefik)
 - [Vaultwarden](./vaultwarden)
 

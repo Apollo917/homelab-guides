@@ -24,8 +24,9 @@ MariaDB, SQLite, and more, and lets you browse tables, run SQL queries, and impo
       adminer.<DOMAIN_NAME>
     - **<HOST_NAME>**: the host name of your Swarm node — the service is pinned to it because the plugin config file
       is a local bind mount
-    - (Optional) **<GROUP_NAME>**: the Homepage group the Adminer tile is placed in — remove the Homepage labels if you
-      do not use Homepage
+    - (Optional) **<GROUP_NAME>**: the Homepage group the Adminer tile is placed in — use a group name from your
+      Homepage configuration; if Homepage has no such group, it is created automatically with the default Homepage
+      settings. Remove the Homepage labels if you do not use Homepage
 6. Navigate to the Adminer root directory and launch the Adminer service
     - `docker stack deploy -c compose.yml adminer`
 7. Check that the Adminer service is up and running
