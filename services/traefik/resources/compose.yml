@@ -6,9 +6,9 @@ services:
       - "443:443"
     environment:
       DOMAIN_NAME: <DOMAIN_NAME>
-      CF_DNS_API_TOKEN_FILE: /run/secrets/cf_dns_api_token
+      CF_DNS_API_TOKEN_FILE: /run/secrets/traefik_cf_dns_api_token
     secrets:
-      - cf_dns_api_token
+      - traefik_cf_dns_api_token
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/localtime:/etc/localtime:ro
@@ -33,5 +33,5 @@ networks:
   reverse-proxy:
     external: true
 secrets:
-  cf_dns_api_token:
+  traefik_cf_dns_api_token:
     external: true
