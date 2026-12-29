@@ -32,6 +32,7 @@ comments on configuration parameters and other details**
         - [Virtual Machine Setup](./guides/truenas/virtual-machine-setup)
         - [TrueNAS PostgreSQL Disk Setup for VM](./guides/truenas/postgresql-disk-setup-for-vm)
     - Other
+        - [GitHub Self-Hosted Runner](./guides/other/github-self-hosted-runner)
         - [Intel NIC e1000e Hangs Bug Fix](./guides/other/intel-nic-e1000e-hangs-bug-fix)
         - [OpenSSH Configuration](./guides/other/openssh-configuration)
         - [Wake-on-LAN (WoL) Setup](./guides/other/wake-on-lan)

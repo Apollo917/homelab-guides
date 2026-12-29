@@ -3,7 +3,7 @@
 **Adminer** is a lightweight, single-file database management tool with a web UI. It supports PostgreSQL, MySQL,
 MariaDB, SQLite, and more, and lets you browse tables, run SQL queries, and import or export data
 
-> **Note:** this guide assumes the [Traefik](../traefik) reverse proxy already up and running — the provided
+> **Note:** this guide assumes the [Traefik](../traefik) reverse proxy is already up and running — the provided
 > configuration does not publish any ports, so without Traefik Adminer will not be accessible, and it reaches databases
 > through the `databases` overlay network
 
