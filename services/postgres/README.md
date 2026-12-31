@@ -53,6 +53,24 @@ JSON support, full-text search, and a large extension ecosystem
     - `SELECT datname, pg_encoding_to_char(encoding) AS encoding, datlocprovider, datlocale FROM pg_database;` should
       show `UTF8`, the `i` (ICU) provider, and the `und` locale
 
+## Create a User and a Database
+
+Give every application its own user and database instead of sharing the `postgres` superuser. Replace `<DB_USER>`,
+`<DB_PASSWORD>`, and `<DB_NAME>` with your own values
+
+1. Connect to PostgreSQL as the `postgres` superuser in any way that is convenient for you
+    - For example, using [Adminer](../adminer)
+2. Create the user with a password
+    - `CREATE USER <DB_USER> WITH PASSWORD '<DB_PASSWORD>';`
+3. Create the database
+    - `CREATE DATABASE <DB_NAME> TEMPLATE template0 ENCODING 'UTF8' LOCALE_PROVIDER icu ICU_LOCALE 'und';`
+    - `UTF8` encoding stores any Unicode text, including Cyrillic, Greek, CJK, and emoji
+    - The ICU `und` (root) locale is language-neutral and sorts Cyrillic and other non-Latin scripts correctly. It
+      matches the cluster defaults set in [compose.yml](./resources/compose.yml)
+    - `TEMPLATE template0` is required to set an encoding and locale that differ from the `template1` defaults
+4. Make the user the owner of the database
+    - `ALTER DATABASE <DB_NAME> OWNER TO <DB_USER>;`
+
 ## Materials
 
 - [PostgreSQL Website](https://www.postgresql.org/)

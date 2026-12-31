@@ -27,6 +27,7 @@ dedicated section
 
 ## Other
 
+- [GitHub Self-Hosted Runner](./other/github-self-hosted-runner)
 - [Intel NIC e1000e Hangs Bug Fix](./other/intel-nic-e1000e-hangs-bug-fix)
 - [OpenSSH Configuration](./other/openssh-configuration)
 - [Wake-on-LAN (WoL) Setup](./other/wake-on-lan)
