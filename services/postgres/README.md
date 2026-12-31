@@ -9,6 +9,11 @@ JSON support, full-text search, and a large extension ecosystem
 > not fail over if that node goes down. Services on other nodes can still reach PostgreSQL through the `databases`
 > overlay network
 
+> **Optimized disk (optional):** if PostgreSQL runs in a TrueNAS virtual machine, it is worth creating a dedicated Zvol
+> optimized for it, with a block size that matches the 8 KiB PostgreSQL page size. Follow the
+> [TrueNAS PostgreSQL disk setup guide](../../guides/truenas/postgresql-disk-setup-for-vm) before the first start, then
+> replace `./data` with `/mnt/postgres/data` in the `volumes` section of [compose.yml](./resources/compose.yml)
+
 ## Setup
 
 1. Create a Docker overlay network for databases
