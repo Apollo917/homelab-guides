@@ -27,7 +27,7 @@ services:
       # (Optional) Homepage integration
       - "homepage.group=<GROUP_NAME>"
       - "homepage.name=Traefik"
-      - "homepage.icon=traefik"
+      - "homepage.icon=traefik-proxy"
       - "homepage.href=https://traefik.<DOMAIN_NAME>"
 networks:
   reverse-proxy:
