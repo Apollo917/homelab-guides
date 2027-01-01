@@ -13,6 +13,7 @@ Setup guides for homelab services
 - [Prometheus](./prometheus)
 - [Traefik](./traefik)
 - [Vaultwarden](./vaultwarden)
+- [Zot](./zot)
 
 ## Contract
 

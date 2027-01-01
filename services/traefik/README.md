@@ -20,7 +20,7 @@ Let’s Encrypt), and provide features such as load balancing, middleware suppor
 3. Create the file `cf_token` with the Cloudflare API token as its content
     - Safer, as the value stays out of the shell history, and special characters (e.g. `$`, `!`, `"`) need no escaping
 4. Create the Docker secret from the file
-    - `cat cf_token | docker secret create cf_dns_api_token -`
+    - `cat cf_token | docker secret create traefik_cf_dns_api_token -`
 5. Remove the temporary file
     - `rm cf_token`
 6. Create the Traefik root directory

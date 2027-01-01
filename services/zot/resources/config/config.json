@@ -1,0 +1,87 @@
+{
+  "distSpecVersion": "1.1.1",
+  "storage": {
+    "rootDirectory": "/var/lib/registry",
+    "retention": {
+      "dryRun": false,
+      "delay": "24h",
+      "policies": [
+        {
+          "repositories": ["**"],
+          "deleteReferrers": true,
+          "deleteUntagged": true,
+          "keepTags": [
+            {
+              "patterns": ["^latest$"]
+            },
+            {
+              "patterns": ["^v[0-9]+(\\.[0-9]+)*$"],
+              "mostRecentlyPushedCount": 10,
+              "mostRecentlyPulledCount": 10
+            },
+            {
+              "patterns": [".*"],
+              "mostRecentlyPushedCount": 10,
+              "mostRecentlyPulledCount": 10
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "http": {
+    "address": "0.0.0.0",
+    "port": "5000",
+    "compat": [
+      "docker2s2"
+    ],
+    "auth": {
+      "htpasswd": {
+        "path": "/run/secrets/zot_htpasswd"
+      }
+    },
+    "accessControl": {
+      "metrics": {
+        "anonymousPolicy": ["read"]
+      },
+      "repositories": {
+        "**": {
+          "policies": [
+            {
+              "users": ["runner"],
+              "actions": ["read", "create", "update"]
+            },
+            {
+              "users": ["deploy"],
+              "actions": ["read"]
+            }
+          ]
+        }
+      },
+      "adminPolicy": {
+        "users": ["admin"],
+        "actions": ["read", "create", "update", "delete"]
+      }
+    }
+  },
+  "log": {
+    "level": "info"
+  },
+  "extensions": {
+    "search": {
+      "enable": true,
+      "cve": {
+        "updateInterval": "24h"
+      }
+    },
+    "ui": {
+      "enable": true
+    },
+    "metrics": {
+      "enable": true,
+      "prometheus": {
+        "path": "/metrics"
+      }
+    }
+  }
+}

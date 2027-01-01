@@ -46,6 +46,7 @@ comments on configuration parameters and other details**
     - [Prometheus](./services/prometheus)
     - [Traefik](./services/traefik)
     - [Vaultwarden](./services/vaultwarden)
+    - [Zot](./services/zot)
 
 ## Purpose
 
